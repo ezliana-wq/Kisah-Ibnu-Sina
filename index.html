@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Epik Ibnu Sina: Kelebaran Sebuah Kehidupan</title>
+    <style>
+        /* CSS Variables for Minimal Elegant Light Theme */
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f4f9ff;
+            --bg-accent: #e5f0fa;
+            --text-dark: #1d1d1f;
+            --text-muted: #86868b;
+            --accent-blue: #0071e3;
+            --accent-blue-dark: #004494;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Typography */
+        h1 {
+            font-size: 4.5rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--text-dark), var(--accent-blue-dark));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        h2 {
+            font-size: 3rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 1.5rem;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: var(--accent-blue);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+            max-width: 800px;
+        }
+
+        strong {
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+        /* Layout */
+        .section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6rem 10%;
+            position: relative;
+        }
+
+        .section-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4rem;
+            max-width: 1400px;
+            width: 100%;
+        }
+
+        .text-box {
+            flex: 1;
+        }
+
+        .image-box {
+            flex: 1;
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 113, 227, 0.1);
+            transform: scale(0.95);
+            transition: transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .reverse-layout {
+            flex-direction: row-reverse;
+        }
+
+        .bg-light-blue {
+            background-color: var(--bg-secondary);
+        }
+
+        .bg-gradient {
+            background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-accent) 100%);
+        }
+
+        /* Quote Section */
+        .quote-container {
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .quote-text {
+            font-size: 2.5rem;
+            font-style: italic;
+            color: var(--accent-blue-dark);
+            line-height: 1.4;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Mind Map Grid */
+        .mindmap-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .mindmap-card {
+            background: var(--bg-primary);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--accent-blue);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .mindmap-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 113, 227, 0.15);
+        }
+
+        .mindmap-card h4 {
+            font-size: 1.5rem;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+
+        .mindmap-card p {
+            font-size: 1.1rem;
+            margin-bottom: 0;
+        }
+
+        /* Animations */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s cubic-bezier(0.2, 0.8, 0.2, 1), transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .visible .image-box {
+            transform: scale(1);
+        }
+
+        .scroll-down {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            color: var(--accent-blue);
+            font-size: 0.9rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0) translateX(-50%); }
+            40% { transform: translateY(-15px) translateX(-50%); }
+            60% { transform: translateY(-7px) translateX(-50%); }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            h1 { font-size: 3.5rem; }
+            h2 { font-size: 2.5rem; }
+            .section-content { flex-direction: column; text-align: center; gap: 3rem; }
+            .reverse-layout { flex-direction: column; }
+            p { margin: 0 auto 1.5rem auto; }
+            .quote-text { font-size: 2rem; }
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 2rem; }
+            p { font-size: 1.1rem; }
+            .section { padding: 4rem 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <div class="section bg-gradient">
+        <div class="quote-container fade-up">
+            <h3>Epik Seorang Pemikir Agung</h3>
+            <h1>Kelebaran Sebuah Kehidupan: Menelusuri Jejak Ibnu Sina</h1>
+            <p>Bayangkan seorang sosok tubuh manusia yang hidup di tengah-tengah badai politik purba dan debu padang pasir, namun mindanya mampu terbang jauh melepasi garisan masa untuk mengubah landskap perubatan dan falsafah dunia secara mutlak. Ini bukanlah sekadar catatan sejarah, tetapi sebuah panggilan untuk membangkitkan kehebatan dalam diri kita semua.</p>
+        </div>
+        <div class="scroll-down">Tatal untuk meneroka</div>
+    </div>
+
+    <!-- Section 1: Dedikasi -->
+    <div class="section">
+        <div class="section-content">
+            <div class="text-box fade-up">
+                <h3>01. Percikan Sang Genius</h3>
+                <h2>Dahaga Ilmu Yang Tiada Penghujung.</h2>
+                <p>Setiap kejayaan agung bermula dengan pengorbanan yang sunyi. Dilahirkan pada tahun 980 berhampiran Bukhara, kecerdasan Ibnu Sina terserlah seawal usia sepuluh tahun apabila beliau telah menghafal al-Quran dan menguasai sastera yang mengagumkan sarjana sekelilingnya.</p>
+                <p>Namun, bakat sahaja tidak mencukupi tanpa usaha yang menggila. Menjelang usia remaja, selama lapan belas bulan berturut-turut, <strong>beliau menumpukan seluruh jiwanya untuk mengkaji pelbagai bidang ilmu tanpa henti, tidak pernah merasai nikmat tidur malam yang lena.</strong> Ketekunannya ini membuktikan kepada kita bahawa kehebatan akal manusia hanya boleh dikilat melalui dedikasi dan kehendak untuk tidak menyerah kalah kepada keletihan fizikal.</p>
+            </div>
+            <div class="image-box fade-up">
+                <img src="https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&w=800&q=80" alt="Buku antik melambangkan keilmuan">
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 2: Spiritual -->
+    <div class="section bg-light-blue">
+        <div class="section-content reverse-layout">
+            <div class="text-box fade-up">
+                <h3>02. Kekuatan Dalaman</h3>
+                <h2>Akal Yang Sujud Mencari Jawapan.</h2>
+                <p>Walaupun dianugerahkan akal yang mampu menembusi ilmu matematik, logik, dan metafizik secara bersendirian, Ibnu Sina mempamerkan satu kualiti yang sering hilang dalam diri manusia moden: <strong>rasa rendah diri di hadapan Sang Pencipta.</strong></p>
+                <p>Tatkala beliau menemui jalan buntu dalam menyelesaikan persoalan falsafah yang rumit, beliau tidak akan berputus asa atau menyalahkan keadaannya. Sebaliknya, beliau akan melangkah ke masjid, menundukkan wajahnya di atas sejadah, bersujud dan berdoa bersungguh-sungguh kepada Yang Maha Esa sehinggalah ikatan kesulitan itu terlerai. Kisah ini adalah motivasi suci untuk kita; betapa tingginya kedudukan ilmu dan teknologi kita hari ini, kebergantungan kepada petunjuk rohani akan sentiasa menjadi sauh yang menyelamatkan kita dari lautan kebingungan.</p>
+            </div>
+            <div class="image-box fade-up">
+                <img src="https://images.unsplash.com/photo-1564121211835-e88c852648ab?auto=format&fit=crop&w=800&q=80" alt="Cahaya dalam senibina masjid yang menenangkan">
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 3: Ketahanan -->
+    <div class="section">
+        <div class="section-content">
+            <div class="text-box fade-up">
+                <h3>03. Mutiara Dalam Badai</h3>
+                <h2>Mencipta Karya Agung Di Tengah Ancaman.</h2>
+                <p>Ramai di antara kita menanti 'waktu yang sempurna' atau 'ruang yang selesa' untuk memulakan sesuatu yang bermakna. Namun, kehidupan Ibnu Sina adalah bertentangan sama sekali dengan keselesaan. Kehidupannya sentiasa berada dalam buruan dan pelarian politik akibat keengganannya tunduk kepada penindasan Sultan Mahmud dari Ghazna.</p>
+                <p>Beliau terpaksa meredah padang pasir yang membakar sehingga kehilangan rakan karibnya, al-Masihi, dalam satu kejadian ribut pasir yang tragis. Beliau pernah dipenjara, diserang sakit yang membawa maut, dan hidup menyorok. Namun, di dalam persekitaran yang paling gelap dan menakutkan inilah, dengan hanya berbekalkan ingatan yang tajam tanpa merujuk mana-mana buku perpustakaan, <strong>beliau berjaya menyiapkan karya perubatannya, Al-Qanun (The Canon), dan ensiklopedia falsafah terbesar, Al-Shifa (The Book of Healing).</strong> Ia adalah tamparan motivasi buat kita—jangan pernah menjadikan masalah luaran sebagai alasan untuk menghentikan cetusan karya dalaman kita.</p>
+            </div>
+            <div class="image-box fade-up">
+                <img src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=800&q=80" alt="Ribut pasir di padang pasir melambangkan cabaran">
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 4: Falsafah Kehidupan -->
+    <div class="section bg-gradient">
+        <div class="quote-container fade-up">
+            <h3>04. Legasi Sepanjang Zaman</h3>
+            <div class="quote-text">
+                "Saya lebih mengharapkan kehidupan saya dinilai pada kelebarannya, dan bukanlah sekadar pada panjangnya."
+            </div>
+            <p>Ungkapan ikonik Ibnu Sina ini diucapkan apabila beliau ditegur kerana terlalu kuat bekerja sehingga mengabaikan kesihatan dirinya pada fasa akhir usianya. Bagi Ibnu Sina, memiliki usia yang sekadar panjang tetapi kosong tanpa sumbangan adalah suatu kerugian. Beliau memilih untuk mengorbankan keselesaan demi 'melebarkan' hidupnya dengan karya-karya dan bakti yang kekal memberi manfaat kepada seluruh umat manusia di Timur dan sarjana di Eropah selama berabad-abad.</p>
+        </div>
+    </div>
+
+    <!-- Section 5: Mind Map -->
+    <div class="section">
+        <div class="fade-up" style="text-align: center; width: 100%;">
+            <h2>Peta Minda: Bukti Kelebaran Legasi Ibnu Sina</h2>
+            <p style="margin: 0 auto 3rem auto;">Bukan sekadar pakar perubatan, mindanya merangkumi sebuah galaksi keilmuan yang holistik.</p>
+            
+            <div class="mindmap-container">
+                <div class="mindmap-card">
+                    <h4>🩺 Perubatan (Al-Qanun)</h4>
+                    <p>Menyelaraskan ilmu perubatan empirikal dan amalan purba. Karya agungnya, The Canon of Medicine, diangkat sebagai buku teks perubatan piawai di universiti-universiti seluruh Eropah hingga ke abad ke-17.</p>
+                </div>
+                <div class="mindmap-card">
+                    <h4>🌌 Falsafah & Metafizik</h4>
+                    <p>Mendamaikan antara rasionaliti akal Aristotle dengan teologi ketuhanan. Pemisahan agung antara intipati (essence) dan kewujudan (existence) membuktikan keesaan Tuhan.</p>
+                </div>
+                <div class="mindmap-card">
+                    <h4>🧠 Psikologi (Jiwa Manusia)</h4>
+                    <p>Menghuraikan pembahagian roh dan fakulti minda manusia. Beliau membuktikan bahawa roh adalah entiti abstrak yang kekal abadi dan tidak terhapus biarpun jasad fizikal hancur.</p>
+                </div>
+                <div class="mindmap-card">
+                    <h4>🔭 Sains Semulajadi</h4>
+                    <p>Sumbangan besar melangkaui falsafah. Beliau membuat pemerhatian terhadap pembentukan bentuk muka bumi, galian, meteorologi, malah penciptaan dan teori fizik berkaitan pergerakan masa.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Intersection Observer for fade-in animations on scroll
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    // Optional: Unobserve if you want the animation to happen only once
+                    // observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-up').forEach(element => {
+            observer.observe(element);
+        });
+    </script>
+</body>
+</html>
+```
